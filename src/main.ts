@@ -170,8 +170,8 @@ const myRoutes: Route[] = [
   },
   {
     name: "116 - 德愛 -> 紅磡",
-    kmbURL: null,
-    kmbDestTC: null,
+    kmbURL: ["https://data.etabus.gov.hk/v1/transport/kmb/eta/A4C9136D18013389/116/1"],
+    kmbDestTC: "鰂魚涌(祐民街)",
     citybusURL: ["https://rt.data.gov.hk//v2/transport/citybus/eta/CTB/001703/116"],
     citybusDestTC: "鰂魚涌",
     otherPlatforms: [
