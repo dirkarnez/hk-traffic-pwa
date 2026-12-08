@@ -373,19 +373,21 @@ const myRoutes: Route[] = [
     }))
     .then((etaReportArray: ETAReport[]) => {
       etaReportArray.forEach((etaReport: ETAReport) => {
-        etaReport.vehicles
-          .sort((a: Vehicle, b: Vehicle) => {
-            return a.eta.getTime() - b.eta.getTime();
-          })
-          .forEach((routeVehicle: Vehicle) => {
+          [...new Set(
+            etaReport.vehicles
+              .sort((a: Vehicle, b: Vehicle) => {
+                return a.eta.getTime() - b.eta.getTime();
+              })
+              .map((routeVehicle: Vehicle) => {
+                const duration = minutesDiff(routeVehicle.eta, routeVehicle.dataTime);
+                return `[${duration.minutes} mins ${duration.seconds} secs] ${routeVehicle.company}`;
+              })
+          )].forEach((str: string) => {
             const li = document.createElement("li");
-            const duration = minutesDiff(routeVehicle.eta, routeVehicle.dataTime);
-            li.innerText = `[${duration.minutes} mins ${duration.seconds} secs] ${routeVehicle.company}`;
+            li.innerText = str;
             etaReport.dom.orderListElement.appendChild(li);
           });
         });
-
-        
     });
 })(document.querySelector<HTMLDivElement>('#app'));
 
