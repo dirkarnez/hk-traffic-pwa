@@ -7,7 +7,7 @@
 - [ ] Statiscally estimate trip time
 - [ ] Cache schedule
 - [ ] Worker-based timer countdown + background refetch
-- [ ] map
+- [ ] map (use MTR map directly)
 - [ ] routing
 - [ ] more generic
 
